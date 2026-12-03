@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRMS - T Mobile Resource Management System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo">T</div>
+    <div class="brand">
+      <div class="crumb">T MOBILE RESOURCE MANAGEMENT SYSTEM</div>
+      <div class="title">TRMS</div>
+    </div>
+    <div class="grow"></div>
+    <div class="pill" id="asOn" title="Date of the client report" hidden>As on <b></b></div>
+    <div class="pill" id="countPill" title="Rows shown"><b>–</b> records</div>
+    <button class="btn" id="themeBtn" title="Switch theme">☾ Dark</button>
+    <button class="btn icon" id="menuBtn" title="Show / hide sidebar">☰</button>
+  </header>
+
+  <div class="layout">
+    <aside class="side" id="side">
+      <section>
+        <div class="row-between"><div class="lbl">RECENT SEARCHES</div><button class="link" id="clearHistory">Clear</button></div>
+        <div id="historyList" class="history"></div>
+      </section>
+
+      <section>
+        <div class="row-between"><div class="lbl">FILTERS <span id="filterCount"></span></div><button class="link" id="clearFilters">Clear all</button></div>
+        <label class="flabel" for="f-project_id">Project ID</label>
+        <select class="field" id="f-project_id" data-filter="project_id"></select>
+        <label class="flabel" for="f-project_name">Project Name</label>
+        <select class="field" id="f-project_name" data-filter="project_name"></select>
+        <label class="flabel" for="f-end_client">End Client</label>
+        <select class="field" id="f-end_client" data-filter="end_client"></select>
+        <label class="flabel" for="f-location">Location</label>
+        <select class="field" id="f-location" data-filter="location"></select>
+        <label class="flabel" for="f-grade">Level</label>
+        <select class="field" id="f-grade" data-filter="grade"></select>
+
+        <label class="check"><input type="checkbox" id="groupChk"> Group employees by project</label>
+        <label class="check"><input type="checkbox" id="allClientChk"> Show all client records</label>
+      </section>
+
+      <section>
+        <div class="lbl">DATA FILES</div>
+        <div id="dataInfo" class="datainfo"></div>
+        <label class="drop" id="drop" for="fileInput">
+          <span class="drop-ic">⬆</span>
+          <b>Update data</b>
+          <small>Drop the Mphasis or client .xlsx here</small>
+        </label>
+        <input type="file" id="fileInput" accept=".xlsx,.xlsm" multiple hidden>
+      </section>
+    </aside>
+
+    <main class="content">
+      <section class="card searchcard">
+        <div class="lbl">SEARCH EMPLOYEE</div>
+        <div class="searchrow">
+          <div class="search">
+            <span class="s-ic">🔍</span>
+            <input id="q" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Name, full employee number / NTID, or ask in plain English…" aria-label="Search employee">
+            <button class="x-btn" id="qClear" title="Clear search" hidden>✕</button>
+            <kbd>/</kbd>
+            <ul class="suggest" id="suggest" hidden></ul>
+          </div>
+          <button class="btn primary" id="searchBtn">Search</button>
+        </div>
+        <div id="understood" class="understood" hidden></div>
+        <div class="examples" id="examples">
+          <span class="faint">Try:</span>
+          <button type="button" class="ex">offshore employees in Pune with level 5 or above</button>
+          <button type="button" class="ex">billing rate over 50 not in Chennai</button>
+          <button type="button" class="ex">joined after 2023 under supervisor Maya Sinha</button>
+          <button type="button" class="ex">open client records ending in 2027</button>
+          <button type="button" class="ex">without client record in Bangalore</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot mph"></i> Mphasis data</span>
+          <span><i class="dot cli"></i> Client data (T-Mobile)</span>
+          <span class="faint">Name: partial words or * wildcard · Employee number and NTID: type in full · or ask a question in plain English · press Enter</span>
+        </div>
+      </section>
+
+      <section class="card flush">
+        <div class="res-head">
+          <div id="message" class="message">Loading…</div>
+          <div class="actions">
+            <span id="groupBtns" hidden>
+              <button class="btn sm" id="expandAll">Expand all</button>
+              <button class="btn sm" id="collapseAll">Collapse all</button>
+            </span>
+            <div class="menu-wrap">
+              <button class="btn sm primary" id="expBtn">⬇ Export ▾</button>
+              <div class="popover small" id="expPop" hidden>
+                <button data-fmt="xlsx">Excel (.xlsx)</button><button data-fmt="csv">CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="tableWrap" class="tablewrap"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="dropOverlay" hidden><div>Drop Excel file to update the data</div></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

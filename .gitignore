@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+backend/data/trms.db
+backend/data/trms.tmp
+backend/data/meta.db
+.pytest_cache/
